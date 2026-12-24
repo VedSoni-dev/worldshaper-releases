@@ -19,8 +19,7 @@ jobs:
       - name: Fetch build
         shell: pwsh
         run: |
-          gh release download "${{ inputs.tag }}" -p "*windows*.zip" -D dl
-          Expand-Archive dl\*.zip app
+          gh release download "${{ inputs.tag }}" -p "*windows*.exe" -D app
           Get-ChildItem -Recurse app | Select-Object FullName, Length
           "exe=$((Get-ChildItem -Recurse app -Filter *.exe | Select-Object -First 1).FullName)" >> $env:GITHUB_ENV
       - name: Simulation without graphics
